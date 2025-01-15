@@ -60,3 +60,6 @@ The catalog includes three types of objects:
 1. **Variable stars**: Data obtained from the AAVSO VSX catalog.  
 2. **Comparison stars**: Obtained from the AAVSO VSP photometry table or photometric standard star tables.  
 3. **Field stars**: Data fetched from the selected star catalog (currently defaults to UCAC-4). The brightness lower limit for field stars can be specified.
+
+For more informations about reference catalog file structure see [Photometry Reference Catalog File Structure](./FileStructure#photometry-reference-catalog-file-structure).
+
