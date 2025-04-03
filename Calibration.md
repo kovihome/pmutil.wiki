@@ -121,3 +121,15 @@ When using the `-M` option, the program searches the flat library for a master f
 While `pmutil` is theoretically compatible with all RAW file types supported by the LibRaw library, practical use is limited to tested formats:  
 - **CR2**: Canon CR2 format for cameras manufactured between 2005–2018.  
 - **CR3**: Canon CR3 format for cameras manufactured after 2018.
+
+---
+
+### **Handling Bad Images**  
+
+If some of our images are bad (e.g., due to motion blur or overexposure), they can typically be deleted from the **Light** images.  
+
+However, when capturing a **time-series image sequence** (using the `--count-combine` option), deleting images is not a good solution. Removing images would cause a misalignment in the sequence, leading to time slices of unequal lengths.  
+
+To prevent this, individual **Light** images can be marked as faulty by adding the `_bad` suffix to their filenames. For example, `Light_nnn.cr2` can be renamed to `Light_nnn_bad.cr2`. This way, the image will still be counted in the sequence, but it will **not** be included in the combined image for that time slice. This ensures that the time slice length remains consistent, at the cost of a **slight increase in measurement error**.  
+
+Similarly, the **`ppl-calibration`** command can automatically mark an image as faulty if its registration fails before summation. In this case, the `_bad` suffix is applied not to the original **Light** image but to the **calibrated version** of the image.
